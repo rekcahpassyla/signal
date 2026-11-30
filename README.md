@@ -13,9 +13,17 @@
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for repository architecture and design policies.
 
-## Launch
+## Launch this fork locally
 
-https://signalmidi.app/edit
+```sh
+cd ~/github.com/rekcahpassyla/signal
+./"Start Signal.command"
+```
+
+Open [http://127.0.0.1:3001/edit.html](http://127.0.0.1:3001/edit.html).
+The launcher needs Python 3 and a production build in `dist`; the copy prepared
+on this Mac is already built. For a fresh clone, follow the setup below first.
+See [LOCAL-RUBATO.md](LOCAL-RUBATO.md) for usage and troubleshooting.
 
 ## Goals
 
@@ -40,31 +48,35 @@ By setting these constraints, signal aims to offer a streamlined and distraction
 1. Open your terminal.
 2. Clone the repository by running:
    ```sh
-   git clone https://github.com/ryohey/signal.git
+   mkdir -p ~/github.com/rekcahpassyla
+   git clone --branch codex/notes-tempo-split https://github.com/rekcahpassyla/signal.git ~/github.com/rekcahpassyla/signal
    ```
 3. Navigate into the project directory:
    ```sh
-   cd signal
+   cd ~/github.com/rekcahpassyla/signal
    ```
 
 ### Installing Dependencies
 
-1. In the project root directory, run the following command to install the required dependencies:
+1. Install Node.js **24.x**, then run:
    ```sh
-   corepack enable
-   pnpm install
+   npm install --global pnpm@10.34.5
+   cd ~/github.com/rekcahpassyla/signal
+   pnpm install --frozen-lockfile
    ```
 
 ### Running the Application
 
 > [!NOTE]
-> The first time you run it, you will get a build error, so please run `pnpm build` once before running `pnpm dev`.
+> Build once before starting the development server so the internal packages are available.
 
 1. To start the application, run:
    ```sh
-   pnpm dev
+   cd ~/github.com/rekcahpassyla/signal
+   pnpm build
+   pnpm --dir app dev
    ```
-2. The application should now be running on [http://localhost:3000](http://localhost:3000).
+2. Open [http://localhost:3000/edit](http://localhost:3000/edit).
 
 ### Running via Docker
 
@@ -73,6 +85,7 @@ By setting these constraints, signal aims to offer a streamlined and distraction
 
 1. to run via docker, run:
    ```sh
+   cd ~/github.com/rekcahpassyla/signal
    docker compose up
    # or
    docker compose up -d

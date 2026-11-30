@@ -10,7 +10,7 @@ The original Piano Roll, Arrange and Tempo tabs remain available.
 Double-click `Start Signal.command` in Finder, or run:
 
 ```bash
-cd "/Users/mog/Documents/ChatGPT/Cosmos/signal"
+cd ~/github.com/rekcahpassyla/signal
 ./"Start Signal.command"
 ```
 
@@ -25,8 +25,9 @@ Install Node.js **24.x**, then install the pinned package manager:
 
 ```bash
 npm install --global pnpm@10.34.5
-git clone --branch codex/notes-tempo-split https://github.com/rekcahpassyla/signal.git
-cd signal
+mkdir -p ~/github.com/rekcahpassyla
+git clone --branch codex/notes-tempo-split https://github.com/rekcahpassyla/signal.git ~/github.com/rekcahpassyla/signal
+cd ~/github.com/rekcahpassyla/signal
 pnpm install --frozen-lockfile
 pnpm build
 pnpm --dir app dev
