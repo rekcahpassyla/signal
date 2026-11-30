@@ -163,7 +163,7 @@ const newNoteVelocityAtom = atom<number>(100)
 const keySignatureAtom = atom<KeySignature | null>(null)
 const openTransposeDialogAtom = atom<boolean>(false)
 const previewingNoteNumbersAtom = atom<ReadonlySet<number>>(new Set<number>())
-const activePaneAtom = atom<"notes" | "control" | null>(null)
+const activePaneAtom = atom<"notes" | "control" | "tempo" | null>(null)
 
 // actions
 const resetSelectionAtom = atom(null, (_get, set) => {

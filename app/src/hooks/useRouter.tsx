@@ -1,6 +1,6 @@
 import { atom, useAtomValue, useSetAtom } from "jotai"
 
-export type RoutePath = "/track" | "/arrange" | "/tempo"
+export type RoutePath = "/track" | "/arrange" | "/tempo" | "/split"
 
 export function useRouter() {
   return {

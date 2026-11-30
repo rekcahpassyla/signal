@@ -8,9 +8,11 @@ import {
   VerticalScaleScrollBar,
 } from "../../../components/inputs/ScaleScrollBar"
 import { isTouchPadEvent } from "../../../helpers/touchpad"
+import { useRouter } from "../../../hooks/useRouter"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useTrack } from "../../../hooks/useTrack"
 import ControlPane from "../../control-pane/components/ControlPane"
+import { EmbeddedTempoEditor } from "../../tempo-editor/components/EmbeddedTempoEditor"
 import { useKeyScroll } from "../hooks/useKeyScroll"
 import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 import { usePianoNotesKeyboardShortcut } from "../hooks/usePianoNotesKeyboardShortcut"
@@ -36,6 +38,7 @@ const Beta = styled.div`
 `
 
 const PianoRollWrapper: FC = () => {
+  const { path } = useRouter()
   const { transform, scrollBy } = useNoteCoordTransform()
   const { selectedTrackId, setActivePane } = usePianoRoll()
   const { isRhythmTrack } = useTrack(selectedTrackId)
@@ -163,7 +166,11 @@ const PianoRollWrapper: FC = () => {
           />
         </Alpha>
         <Beta>
-          <ControlPane axisWidth={keyWidth} />
+          {path === "/split" ? (
+            <EmbeddedTempoEditor axisWidth={keyWidth} />
+          ) : (
+            <ControlPane axisWidth={keyWidth} />
+          )}
         </Beta>
       </StyledSplitPane>
       <HorizontalScaleScrollBar

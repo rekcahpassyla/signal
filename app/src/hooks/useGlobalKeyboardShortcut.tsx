@@ -121,6 +121,11 @@ export const useGlobalKeyboardShortcut = () => {
         metaKey: true,
         run: () => setPath("/tempo"),
       },
+      {
+        code: "Digit4",
+        metaKey: true,
+        run: () => setPath("/split"),
+      },
       // Save (Meta-S)
       {
         code: "KeyS",

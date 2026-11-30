@@ -47,7 +47,7 @@ const usePreviousTrack = () => {
 }
 
 export const usePianoRollKeyboardShortcut = () => {
-  const { setMouseMode } = usePianoRoll()
+  const { setMouseMode, activePane } = usePianoRoll()
   const { scrollBy } = useNoteCoordTransform()
   const selectAllNotes = useSelectAllNotes()
   const nextTrack = useNextTrack()
@@ -115,6 +115,6 @@ export const usePianoRollKeyboardShortcut = () => {
   )
 
   return useKeyboardShortcut({
-    actions,
+    actions: activePane === "tempo" ? [] : actions,
   })
 }

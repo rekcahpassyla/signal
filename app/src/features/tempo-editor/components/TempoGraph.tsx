@@ -37,7 +37,10 @@ const StyledGraphCanvas = styled(TempoGraphCanvas)`
   background-color: var(--color-editor-background);
 `
 
-export const TempoGraph: FC = () => {
+export const TempoGraph: FC<{ axisWidth?: number; embedded?: boolean }> = ({
+  axisWidth = AXIS_WIDTH,
+  embedded = false,
+}) => {
   const { transform, setCanvasHeight } = useTempoTransform()
   const {
     contentWidth,
@@ -63,27 +66,38 @@ export const TempoGraph: FC = () => {
   const containerWidth = size.width
   const containerHeight = size.height
 
-  const contentHeight = containerHeight - Layout.rulerHeight - BAR_WIDTH
+  const contentHeight = Math.max(
+    0,
+    containerHeight - Layout.rulerHeight - (embedded ? 0 : BAR_WIDTH),
+  )
 
   useEffect(() => {
-    setCanvasWidth(containerWidth)
+    if (!embedded) {
+      setCanvasWidth(containerWidth)
+    }
     setCanvasHeight(contentHeight)
-  }, [containerWidth, contentHeight, setCanvasWidth, setCanvasHeight])
+  }, [containerWidth, contentHeight, setCanvasWidth, setCanvasHeight, embedded])
 
   return (
     <Wrapper ref={ref}>
-      <StyledRuler />
-      <StyledGraphCanvas width={containerWidth} height={contentHeight} />
+      <StyledRuler style={{ left: axisWidth }} />
+      <StyledGraphCanvas
+        style={{ left: axisWidth }}
+        width={containerWidth}
+        height={contentHeight}
+      />
       <TempoGraphAxis
-        width={AXIS_WIDTH}
+        width={axisWidth}
         offset={Layout.rulerHeight}
         transform={transform}
       />
-      <HorizontalScrollBar
-        scrollOffset={scrollLeft}
-        contentLength={contentWidth}
-        onScroll={setScrollLeft}
-      />
+      {!embedded && (
+        <HorizontalScrollBar
+          scrollOffset={scrollLeft}
+          contentLength={contentWidth}
+          onScroll={setScrollLeft}
+        />
+      )}
     </Wrapper>
   )
 }

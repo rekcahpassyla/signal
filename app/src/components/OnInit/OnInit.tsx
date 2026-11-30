@@ -28,7 +28,14 @@ export const OnInit: FC = () => {
   const didInit = useRef(false)
 
   const init = async () => {
-    const closeProgress = showProgress(localized["initializing"])
+    const closeProgress = showProgress(
+      `${localized["initializing"]} Click or press a key to enable audio.`,
+    )
+    // A suspended AudioContext can leave SoundFont loading waiting forever.
+    // The progress dialog prevents the normal play/preview gesture reaching it.
+    const activateAudio = () => rootStore.synthGroup.activate()
+    document.addEventListener("pointerdown", activateAudio)
+    document.addEventListener("keydown", activateAudio)
     try {
       await rootStore.init()
       await initSoundFont()
@@ -37,6 +44,8 @@ export const OnInit: FC = () => {
       setIsErrorDialogOpen(true)
       setErrorMessage((e as Error).message)
     } finally {
+      document.removeEventListener("pointerdown", activateAudio)
+      document.removeEventListener("keydown", activateAudio)
       closeProgress()
     }
   }

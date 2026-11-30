@@ -46,7 +46,7 @@ const Routes: FC = () => {
   const { path } = useRouter()
   return (
     <>
-      {path === "/track" && <PianoRollEditor />}
+      {(path === "/track" || path === "/split") && <PianoRollEditor />}
       {path === "/tempo" && <TempoEditor />}
       {path === "/arrange" && <ArrangeEditor />}
     </>

@@ -194,6 +194,28 @@ const _Navigation: FC = () => {
         </Tab>
       </Tooltip>
 
+      <Tooltip
+        title="Notes above tempo, with a shared timeline"
+        delayDuration={500}
+      >
+        <Tab
+          role="button"
+          aria-label="Notes + Tempo"
+          tabIndex={0}
+          className={path === "/split" ? "active" : undefined}
+          onClick={() => setPath("/split")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault()
+              setPath("/split")
+            }
+          }}
+        >
+          <TempoIcon style={IconStyle} viewBox="0 0 128 128" />
+          <TabTitle>Notes + Tempo</TabTitle>
+        </Tab>
+      </Tooltip>
+
       <FlexibleSpacer />
 
       {!isRunningInElectron() && (
