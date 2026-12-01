@@ -1,4 +1,4 @@
-> **Rubato fork:** use the new **Notes + Tempo** tab for notes above an aligned tempo graph. See [local setup and usage](LOCAL-RUBATO.md).
+> **Rubato fork:** use the new **Notes + Controls** tab for notes above aligned, selectable tempo and controller panels. See [local setup and usage](LOCAL-RUBATO.md).
 
 ![logo-github](https://github.com/ryohey/signal/assets/5355966/46834ee4-30d8-4b66-a47c-6e081cc2c09f)
 

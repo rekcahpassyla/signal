@@ -1,6 +1,9 @@
 import { atom, useAtomValue, useSetAtom } from "jotai"
-import { atomWithStorage } from "jotai/utils"
+import { atomWithStorage, useHydrateAtoms } from "jotai/utils"
+import type { Store } from "jotai/vanilla/store"
 import { focusAtom } from "jotai-optics"
+import { createScope, ScopeProvider } from "jotai-scope"
+import type { ReactNode } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { type ControlMode, defaultControlModes } from "../entities/ControlMode"
 import type { ControlSelection } from "../entities/ControlSelection"
@@ -62,3 +65,30 @@ const resetSelectionAtom = atom(null, (_get, set) => {
   set(selectionAtom, null)
   set(selectedEventIdsAtom, [])
 })
+
+// Each stacked panel owns its editing state, while inheriting the shared timeline.
+export const createControlPaneScope = (parentStore: Store) =>
+  createScope({
+    parentStore,
+    atoms: [
+      controlModeAtom,
+      controlPencilModeAtom,
+      controlCurveTypeAtom,
+      selectionAtom,
+      selectedEventIdsAtom,
+      isValueDialogOpenAtom,
+    ],
+  })
+
+export function ControlPaneScope({
+  scope,
+  mode,
+  children,
+}: {
+  scope: ReturnType<typeof createControlPaneScope>
+  mode: ControlMode
+  children: ReactNode
+}) {
+  useHydrateAtoms([[controlModeAtom, mode]], { store: scope })
+  return <ScopeProvider scope={scope}>{children}</ScopeProvider>
+}

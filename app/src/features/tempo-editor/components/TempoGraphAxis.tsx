@@ -37,10 +37,16 @@ export const TempoGraphAxis: FC<TempoGraphAxisProps> = ({
   transform,
   offset,
 }) => {
+  // Keep labels readable when several automation lanes share the screen.
+  const step = Math.max(
+    30,
+    Math.ceil((transform.maxBPM * 18) / Math.max(1, transform.height) / 30) *
+      30,
+  )
   return (
     <Container width={width} top={offset}>
       <Values>
-        {range(30, transform.maxBPM, 30).map((t) => {
+        {range(step, transform.maxBPM, step).map((t) => {
           const top = Math.round(transform.getY(t))
           return (
             <Positioned top={top} key={t}>

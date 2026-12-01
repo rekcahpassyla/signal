@@ -12,7 +12,7 @@ import { useRouter } from "../../../hooks/useRouter"
 import { useTickScroll } from "../../../hooks/useTickScroll"
 import { useTrack } from "../../../hooks/useTrack"
 import ControlPane from "../../control-pane/components/ControlPane"
-import { EmbeddedTempoEditor } from "../../tempo-editor/components/EmbeddedTempoEditor"
+import { StackedControlPanels } from "../../control-pane/components/StackedControlPanels"
 import { useKeyScroll } from "../hooks/useKeyScroll"
 import { useNoteCoordTransform } from "../hooks/useNoteCoordTransform"
 import { usePianoNotesKeyboardShortcut } from "../hooks/usePianoNotesKeyboardShortcut"
@@ -27,6 +27,7 @@ const Parent = styled.div`
 `
 
 const Alpha = styled.div`
+  overflow: hidden;
   flex-grow: 1;
   position: relative;
   outline: none;
@@ -140,7 +141,7 @@ const PianoRollWrapper: FC = () => {
       <StyledSplitPane
         split="horizontal"
         minSize={50}
-        defaultSize={"60%"}
+        defaultSize={path === "/split" ? "45%" : "60%"}
         onChange={onChangeSplitPane}
       >
         <Alpha
@@ -167,7 +168,7 @@ const PianoRollWrapper: FC = () => {
         </Alpha>
         <Beta>
           {path === "/split" ? (
-            <EmbeddedTempoEditor axisWidth={keyWidth} />
+            <StackedControlPanels axisWidth={keyWidth} />
           ) : (
             <ControlPane axisWidth={keyWidth} />
           )}

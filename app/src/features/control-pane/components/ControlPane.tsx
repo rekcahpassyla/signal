@@ -14,12 +14,17 @@ import PianoVelocityControl from "./VelocityControl/VelocityControl"
 
 export interface ControlPaneProps {
   axisWidth: number
+  fixedMode?: boolean
 }
 
-const VelocityGraph: FC<ControlPaneProps> = ({ axisWidth }) => {
+const VelocityGraph: FC<ControlPaneProps> = ({
+  axisWidth,
+  fixedMode = false,
+}) => {
   return (
     <VelocityEditorProvider>
       <ControlLayout
+        fixedMode={fixedMode}
         axisWidth={axisWidth}
         content={(props) => <PianoVelocityControl {...props} />}
       />
@@ -29,6 +34,7 @@ const VelocityGraph: FC<ControlPaneProps> = ({ axisWidth }) => {
 
 const ControllerGraph: FC<ControlPaneProps & { type: ValueEventType }> = ({
   axisWidth,
+  fixedMode = false,
   type,
 }) => {
   const { mouseMode } = usePianoRoll()
@@ -42,6 +48,7 @@ const ControllerGraph: FC<ControlPaneProps & { type: ValueEventType }> = ({
   return (
     <ControlLayout
       {...keyboardShortcutProps}
+      fixedMode={fixedMode}
       axisWidth={axisWidth}
       content={(props) => <ValueEventGraph {...props} type={type} />}
       toolbarTrailing={showPencilModeSelector && <PencilModeSelector />}

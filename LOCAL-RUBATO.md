@@ -1,8 +1,14 @@
-# Signal: notes and tempo together
+# Signal: notes and controls together
 
-This fork adds a **Notes + Tempo** tab (Cmd+4 on Mac, Ctrl+4 elsewhere).
-The piano roll sits above the tempo graph, sharing the same horizontal scroll,
-zoom, playback position and bar lines. Drag the divider to change their heights.
+This fork adds a **Notes + Controls** tab (Cmd+4 on Mac, Ctrl+4 elsewhere).
+The piano roll sits above a stack of selectable control panels, sharing horizontal
+scroll, zoom and playback position. Tempo and Expression are visible initially.
+Use the Panels checkboxes to append or remove Velocity, Pitch Bend, Volume,
+Pan, Hold Pedal and Modulation. More controls offers all 128 MIDI CCs.
+Extra panels appear at the bottom; scroll vertically when the stack grows.
+Drag the divider to change how much space the notes and panels receive.
+Playback automatically re-enables Follow playback each time it starts.
+You can temporarily turn following off or scroll manually while playing.
 The original Piano Roll, Arrange and Tempo tabs remain available.
 
 ## Run the copy already prepared on this Mac
@@ -45,7 +51,7 @@ If the initialisation message asks you to enable audio, click it or press a key.
 ## Add rubato
 
 1. Open a `.mid` file using **File → Open**, or drag it into the editor.
-2. Choose **Notes + Tempo**. Select the track whose notes you want to follow.
+2. Choose **Notes + Controls**. Select the track whose notes you want to follow.
 3. In the lower toolbar, use the pencil and set the tempo grid to **16** for
    sixteenth notes, **32** for thirty-second notes, or a finer value. The musical
    note button toggles snapping. This setting is independent of note snapping.
@@ -68,6 +74,6 @@ pnpm --filter @signal-app/tempo-editor test
 pnpm build
 ```
 
-The additional regression test checks bidirectional shared scroll/zoom and
-independent snapping. Browser checks cover note creation, sub-beat tempo points,
+Regression tests cover shared scroll/zoom, independent snapping and panel selections,
+panel ordering, and playback following. Browser checks cover note creation, sub-beat tempo points,
 shared zoom and divider resizing.

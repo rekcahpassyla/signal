@@ -136,6 +136,7 @@ export type ControlLayoutProps = Omit<
   "children" | "content"
 > & {
   axisWidth: number
+  fixedMode?: boolean
   content: (props: ControlContentProps) => React.ReactNode
   toolbarTrailing?: React.ReactNode
 }
@@ -144,6 +145,7 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   content,
   axisWidth,
   toolbarTrailing,
+  fixedMode = false,
   ...props
 }) => {
   const ref = useRef(null)
@@ -155,16 +157,35 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   const onBlur = useCallback(() => setActivePane(null), [setActivePane])
 
   const controlSize = {
-    width: containerSize.width - axisWidth - BORDER_WIDTH,
-    height: containerSize.height - TAB_HEIGHT,
+    width: Math.max(0, containerSize.width - axisWidth - BORDER_WIDTH),
+    height: Math.max(0, containerSize.height - TAB_HEIGHT),
     axisWidth,
   }
 
   return (
-    <Parent ref={ref} {...props} tabIndex={0} onFocus={onFocus} onBlur={onBlur}>
+    <Parent
+      ref={ref}
+      {...props}
+      tabIndex={0}
+      onFocus={onFocus}
+      onBlur={onBlur}
+      onMouseDown={(e) => {
+        if (e.target instanceof HTMLCanvasElement) {
+          e.currentTarget.focus()
+        }
+      }}
+    >
       <TabBarWrapper style={{ paddingLeft: axisWidth }}>
         <TabBarScrollArea>
-          <TabBar onSelect={setControlMode} selectedMode={mode} />
+          {fixedMode ? (
+            <Toolbar>
+              <TabButtonBase>
+                <ControlName mode={mode} />
+              </TabButtonBase>
+            </Toolbar>
+          ) : (
+            <TabBar onSelect={setControlMode} selectedMode={mode} />
+          )}
         </TabBarScrollArea>
         {toolbarTrailing}
       </TabBarWrapper>

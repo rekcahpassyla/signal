@@ -3,7 +3,7 @@ import { useHydrateAtoms } from "jotai/utils"
 import type { Store } from "jotai/vanilla/store"
 import { createScope, ScopeProvider } from "jotai-scope"
 import { clamp } from "lodash"
-import { type SetStateAction, useEffect, useMemo } from "react"
+import { type SetStateAction, useEffect, useMemo, useRef } from "react"
 import { Layout } from "../Constants"
 import { TickTransform } from "../entities/transform/TickTransform"
 import { usePlayer } from "./usePlayer"
@@ -43,6 +43,8 @@ export function TickScrollProvider({
   const { isPlaying, position } = usePlayer()
   const triggerAutoScroll = useSetAtom(triggerAutoScrollAtom, { store: scope })
   const setEndTick = useSetAtom(endTickAtom, { store: scope })
+  const setAutoScroll = useSetAtom(autoScrollAtom, { store: scope })
+  const wasPlaying = useRef(false)
 
   useHydrateAtoms(
     [
@@ -59,9 +61,13 @@ export function TickScrollProvider({
 
   useEffect(() => {
     if (isPlaying) {
+      if (!wasPlaying.current) {
+        setAutoScroll(true)
+      }
       triggerAutoScroll(position)
     }
-  }, [triggerAutoScroll, isPlaying, position])
+    wasPlaying.current = isPlaying
+  }, [triggerAutoScroll, isPlaying, position, setAutoScroll])
 
   return <ScopeProvider scope={scope}>{children}</ScopeProvider>
 }

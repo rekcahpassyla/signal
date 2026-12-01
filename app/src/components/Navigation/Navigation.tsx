@@ -195,12 +195,12 @@ const _Navigation: FC = () => {
       </Tooltip>
 
       <Tooltip
-        title="Notes above tempo, with a shared timeline"
+        title="Notes above selectable control panels, with a shared timeline"
         delayDuration={500}
       >
         <Tab
           role="button"
-          aria-label="Notes + Tempo"
+          aria-label="Notes + Controls"
           tabIndex={0}
           className={path === "/split" ? "active" : undefined}
           onClick={() => setPath("/split")}
@@ -212,7 +212,7 @@ const _Navigation: FC = () => {
           }}
         >
           <TempoIcon style={IconStyle} viewBox="0 0 128 128" />
-          <TabTitle>Notes + Tempo</TabTitle>
+          <TabTitle>Notes + Controls</TabTitle>
         </Tab>
       </Tooltip>
 
