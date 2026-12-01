@@ -1,7 +1,7 @@
 import styled from "@emotion/styled"
 import { Positioned } from "@signal-app/ui"
-import range from "lodash/range"
 import type { FC } from "react"
+import { rangeTicks } from "../../../helpers/rangeTicks"
 import type { TempoCoordTransform } from "../entities/TempoCoordTransform"
 
 const Container = styled(Positioned)`
@@ -37,23 +37,22 @@ export const TempoGraphAxis: FC<TempoGraphAxisProps> = ({
   transform,
   offset,
 }) => {
-  // Keep labels readable when several automation lanes share the screen.
-  const step = Math.max(
-    30,
-    Math.ceil((transform.maxBPM * 18) / Math.max(1, transform.height) / 30) *
-      30,
-  )
   return (
     <Container width={width} top={offset}>
       <Values>
-        {range(step, transform.maxBPM, step).map((t) => {
-          const top = Math.round(transform.getY(t))
-          return (
-            <Positioned top={top} key={t}>
-              {t}
-            </Positioned>
-          )
-        })}
+        {rangeTicks(transform.minBPM, transform.maxBPM, transform.height).map(
+          (t) => {
+            const top = Math.max(
+              8,
+              Math.min(transform.height - 8, Math.round(transform.getY(t))),
+            )
+            return (
+              <Positioned top={top} key={t}>
+                {t}
+              </Positioned>
+            )
+          },
+        )}
       </Values>
     </Container>
   )

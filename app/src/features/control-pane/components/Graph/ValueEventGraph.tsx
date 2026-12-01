@@ -1,29 +1,12 @@
 import { ValueEventType } from "@signal-app/control-editor"
 import type { Size } from "@signal-app/geometry"
 import React, { type FC, useMemo } from "react"
+import { useControlRange } from "../../hooks/useControlRange"
 import LineGraphControl from "../LineGraph/LineGraph"
 
 export type ValueEventGraphProps = Size & {
   type: ValueEventType
   axisWidth: number
-}
-
-const axisForType = (type: ValueEventType) => {
-  switch (type.type) {
-    case "controller":
-      return [0, 0x20, 0x40, 0x60, 0x80 - 1]
-    case "pitchBend":
-      return [0, 0x1000, 0x2000, 0x3000, 0x4000 - 1]
-  }
-}
-
-const maxValueForType = (type: ValueEventType) => {
-  switch (type.type) {
-    case "controller":
-      return 127
-    case "pitchBend":
-      return 0x4000
-  }
 }
 
 const labelFormatterForType =
@@ -33,15 +16,24 @@ const labelFormatterForType =
 
 export const ValueEventGraph: FC<ValueEventGraphProps> = React.memo(
   ({ width, height, type, axisWidth }) => {
-    const axis = useMemo(() => axisForType(type), [type])
-    const maxValue = useMemo(() => maxValueForType(type), [type])
+    const {
+      rawRange: { min, max },
+    } = useControlRange()
+    const axis = [
+      ...new Set(
+        Array.from({ length: 5 }, (_, i) =>
+          Math.round(min + ((max - min) * i) / 4),
+        ),
+      ),
+    ]
     const labelFormatter = useMemo(() => labelFormatterForType(type), [type])
 
     return (
       <LineGraphControl
         width={width}
         height={height}
-        maxValue={maxValue}
+        maxValue={max}
+        minValue={min}
         axis={axis}
         axisWidth={axisWidth}
         axisLabelFormatter={labelFormatter}

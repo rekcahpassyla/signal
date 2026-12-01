@@ -2,6 +2,7 @@ import styled from "@emotion/styled"
 import useComponentSize from "@rehooks/component-size"
 import DotsHorizontalIcon from "mdi-react/DotsHorizontalIcon"
 import React, { type FC, type HTMLAttributes, useCallback, useRef } from "react"
+import { DisplayRangeEditor } from "../../../components/inputs/DisplayRange"
 import { useRootView } from "../../../hooks/useRootView"
 import { usePianoRoll } from "../../piano-roll/hooks/usePianoRoll"
 import {
@@ -10,6 +11,7 @@ import {
   isEqualControlMode,
 } from "../entities/ControlMode"
 import { useControlPane } from "../hooks/useControlPane"
+import { useControlRange } from "../hooks/useControlRange"
 import { ControlName } from "./ControlName"
 
 interface TabBarProps {
@@ -148,6 +150,7 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
   fixedMode = false,
   ...props
 }) => {
+  const { range, setRange, defaults } = useControlRange()
   const ref = useRef(null)
   const containerSize = useComponentSize(ref)
   const { setActivePane } = usePianoRoll()
@@ -158,7 +161,7 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
 
   const controlSize = {
     width: Math.max(0, containerSize.width - axisWidth - BORDER_WIDTH),
-    height: Math.max(0, containerSize.height - TAB_HEIGHT),
+    height: Math.max(0, containerSize.height - TAB_HEIGHT - 32),
     axisWidth,
   }
 
@@ -189,6 +192,13 @@ export const ControlLayout: FC<ControlLayoutProps> = ({
         </TabBarScrollArea>
         {toolbarTrailing}
       </TabBarWrapper>
+      <DisplayRangeEditor
+        key={controlModeKey(mode)}
+        value={range}
+        onChange={setRange}
+        defaults={defaults}
+        limits={defaults}
+      />
       <Content>{content(controlSize)}</Content>
     </Parent>
   )

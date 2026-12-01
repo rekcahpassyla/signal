@@ -49,7 +49,7 @@ const Stack = styled.div`
   overflow-y: auto; overflow-x: hidden; scrollbar-width: thin;
 `
 const Lane = styled.section`
-  flex: 1 0 160px; min-height: 160px; overflow: hidden;
+  flex: 1 0 192px; min-height: 192px; overflow: hidden;
   border-bottom: 1px solid var(--color-divider);
 `
 function ControllerPanel({

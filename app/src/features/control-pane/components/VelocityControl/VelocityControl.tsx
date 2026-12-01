@@ -1,5 +1,6 @@
 import styled from "@emotion/styled"
 import React, { type FC } from "react"
+import { useControlRange } from "../../hooks/useControlRange"
 import { GraphAxis } from "../LineGraph/GraphAxis"
 import { VelocityControlCanvas } from "./VelocityControlCanvas"
 
@@ -21,13 +22,19 @@ const PianoVelocityControl: FC<PianoVelocityControlProps> = ({
   height,
   axisWidth,
 }: PianoVelocityControlProps) => {
+  const {
+    rawRange: { min, max },
+  } = useControlRange()
+  const values = [
+    ...new Set(
+      Array.from({ length: 5 }, (_, i) =>
+        Math.round(min + ((max - min) * i) / 4),
+      ),
+    ),
+  ]
   return (
     <Parent>
-      <GraphAxis
-        width={axisWidth}
-        values={[1, 32, 64, 96, 127]}
-        onClick={() => {}}
-      />
+      <GraphAxis width={axisWidth} values={values} onClick={() => {}} />
       <VelocityControlCanvas width={width} height={height} />
     </Parent>
   )

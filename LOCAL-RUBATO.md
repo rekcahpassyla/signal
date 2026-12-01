@@ -48,6 +48,17 @@ publishing and cloud storage require your own Firebase setup; use local Open and
 Save/Download instead. The default instrument sounds load from the internet.
 If the initialisation message asks you to enable audio, click it or press a key.
 
+## Adjust the vertical display range
+
+Each Tempo, Expression, Velocity and controller panel has a **Range** row.
+Enter the minimum and maximum, then click **Apply** (or press Enter).
+For example, use **110 to 130 BPM** for a passage around 120, then switch to
+**50 to 70 BPM** for a slower passage. Decimal BPM limits are supported.
+**Reset** restores the full default display range. Each control panel is independent.
+These are view settings: existing MIDI values are unchanged, and values outside
+the range remain in the file but are outside the visible graph. Drawing and dragging
+use the enlarged scale. The range stays fixed during playback until you change it.
+
 ## Add rubato
 
 1. Open a `.mid` file using **File → Open**, or drag it into the editor.

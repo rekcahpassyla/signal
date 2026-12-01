@@ -7,6 +7,8 @@ import {
   useControlPane,
 } from "./useControlPane"
 
+import { useControlRange } from "./useControlRange"
+
 function Probe({ name }: { name: string }) {
   const {
     controlMode,
@@ -15,16 +17,23 @@ function Probe({ name }: { name: string }) {
     controlPencilMode,
     setControlPencilMode,
   } = useControlPane()
+  const { range, setRange } = useControlRange()
   return (
     <div>
       <output data-testid={name}>
-        {JSON.stringify({ controlMode, selectedEventIds, controlPencilMode })}
+        {JSON.stringify({
+          controlMode,
+          selectedEventIds,
+          controlPencilMode,
+          range,
+        })}
       </output>
       <button
         type="button"
         onClick={() => {
           setSelectedEventIds([42])
           setControlPencilMode("curve")
+          setRange({ min: 80, max: 100 })
         }}
       >
         Edit {name}
@@ -59,6 +68,9 @@ describe("stacked panel state", () => {
     )
     expect(screen.getByTestId("volume")).toHaveTextContent(
       '"controlPencilMode":"curve"',
+    )
+    expect(screen.getByTestId("volume")).toHaveTextContent(
+      '"range":{"min":80,"max":100}',
     )
     expect(screen.getByTestId("pitch")).toHaveTextContent('"type":"pitchBend"')
   })

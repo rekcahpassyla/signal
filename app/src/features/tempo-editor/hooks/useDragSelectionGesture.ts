@@ -58,7 +58,7 @@ export const useDragSelectionGesture = (): MouseDownHandler<[number]> => {
             selectedEventIds,
             quantizedDeltaTick - lastDeltaTick,
             deltaValue - lastDeltaValue,
-            transform.maxBPM,
+            Number.POSITIVE_INFINITY, // The display range must not cap other selected events.
           )
 
           lastDeltaTick = quantizedDeltaTick

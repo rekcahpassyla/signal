@@ -44,7 +44,7 @@ export const usePencilGesture = (): MouseDownHandler<
           const deltaPx = Point.sub(posPx, startClientPos)
           const local = Point.add(startPoint, deltaPx)
           const value = Math.max(
-            0,
+            Math.max(1, transform.minBPM),
             Math.min(transform.maxBPM, transform.fromPosition(local).bpm),
           )
           const tick = transform.getTick(local.x)

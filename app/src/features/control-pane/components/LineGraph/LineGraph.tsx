@@ -11,6 +11,7 @@ export interface ItemValue {
 export interface LineGraphProps {
   width: number
   height: number
+  minValue?: number
   maxValue: number
   lineWidth?: number
   circleRadius?: number
@@ -21,6 +22,7 @@ export interface LineGraphProps {
 
 const LineGraph = ({
   maxValue,
+  minValue = 0,
   width,
   height,
   lineWidth = 2,
@@ -47,6 +49,7 @@ const LineGraph = ({
         width={width}
         height={height}
         maxValue={maxValue}
+        minValue={minValue}
         lineWidth={lineWidth}
         circleRadius={circleRadius}
       />

@@ -77,7 +77,7 @@ export const useCurveGesture = (curveType: CurveType) => {
 
           const startPos = transform.fromPosition(startPoint)
           const endValue = Math.max(
-            0,
+            transform.minValue,
             Math.min(
               transform.maxValue,
               transform.fromPosition(endPoint).value,

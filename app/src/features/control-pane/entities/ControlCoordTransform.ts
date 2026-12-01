@@ -9,6 +9,7 @@ export class ControlCoordTransform {
     readonly maxValue: number,
     readonly height: number,
     readonly lineWidth: number,
+    readonly minValue = 0,
   ) {}
 
   getX(tick: number) {
@@ -21,15 +22,19 @@ export class ControlCoordTransform {
 
   getY(value: number) {
     return (
-      (1 - value / this.maxValue) * (this.height - this.lineWidth * 2) +
+      (1 - (value - this.minValue) / (this.maxValue - this.minValue)) *
+        (this.height - this.lineWidth * 2) +
       this.lineWidth
     )
   }
 
   getValue(y: number) {
     return Math.floor(
-      (1 - (y - this.lineWidth) / (this.height - this.lineWidth * 2)) *
-        this.maxValue,
+      this.minValue +
+        (1 -
+          (y - this.lineWidth) /
+            Math.max(1, this.height - this.lineWidth * 2)) *
+          (this.maxValue - this.minValue),
     )
   }
 

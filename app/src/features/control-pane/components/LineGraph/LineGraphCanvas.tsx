@@ -24,6 +24,7 @@ import { LineGraphSelection } from "./LineGraphSelection"
 export interface LineGraphCanvasProps {
   width: number
   height: number
+  minValue?: number
   maxValue: number
   lineWidth?: number
   circleRadius?: number
@@ -33,6 +34,7 @@ export const LineGraphCanvas = ({
   width,
   height,
   maxValue,
+  minValue = 0,
   lineWidth = 2,
   circleRadius = 4,
 }: LineGraphCanvasProps) => {
@@ -61,8 +63,15 @@ export const LineGraphCanvas = ({
   }, [mouseMode, controlPencilMode])
 
   const controlTransform = useMemo(
-    () => new ControlCoordTransform(tickTransform, maxValue, height, lineWidth),
-    [tickTransform, maxValue, height, lineWidth],
+    () =>
+      new ControlCoordTransform(
+        tickTransform,
+        maxValue,
+        height,
+        lineWidth,
+        minValue,
+      ),
+    [tickTransform, maxValue, height, lineWidth, minValue],
   )
 
   const items = events.map((e) => ({

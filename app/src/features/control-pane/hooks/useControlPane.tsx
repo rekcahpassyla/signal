@@ -7,6 +7,7 @@ import type { ReactNode } from "react"
 import { historyAtom } from "../../../hooks/historyAtom"
 import { type ControlMode, defaultControlModes } from "../entities/ControlMode"
 import type { ControlSelection } from "../entities/ControlSelection"
+import { controlRangesAtom } from "./controlRangesAtom"
 
 export function useControlPane() {
   return {
@@ -72,6 +73,7 @@ export const createControlPaneScope = (parentStore: Store) =>
     parentStore,
     atoms: [
       controlModeAtom,
+      controlRangesAtom,
       controlPencilModeAtom,
       controlCurveTypeAtom,
       selectionAtom,
